@@ -890,7 +890,7 @@ function route(){
  const h=location.hash.slice(1);const v=VIEWS.includes(h)&&!(h==='bett'&&team===1)?h:'today';
  VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.v===({guide:'today',bett:'today'}[v]||v))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(v==='today')renderToday();
+ renderToday(); /* 위쪽 D-day는 모든 탭에서 보이므로 늘 새로 그림 */
  if(v==='plan')renderPlan();
  if(v==='places'){if(pendingPlace){openPlace(pendingPlace);pendingPlace=null;return}renderPlaces()}
  try{window.scrollTo(0,0)}catch(e){}
